@@ -51,6 +51,12 @@ Clean Architeture, dependencies point inward
 - **Separate projects per layer:** the compiler enforces the dependency direction.
 - **Linux containers:** same mode as the SQL Server image, runs on any machine.
 - **Transitive project references:** each project references only the layers whose types it uses.
+- **Centralised build settings:** Directory.Build.props sets target framework, nullable reference types and warning-as-error for every project, so they can't differ apart.
+
+
+
+
+
 
 
 ## Running Locally

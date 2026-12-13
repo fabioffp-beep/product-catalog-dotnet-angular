@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
   <Project Path="src/Catalog.Api/Catalog.Api.csproj" Id="c2361507-ef35-4342-9355-03ef2aef34b6" />
   <Project Path="src/Catalog.Application/Catalog.Application.csproj" Id="1c86fa5d-4b29-482c-b99e-f56649f24f2f" />
   <Project Path="src/Catalog.Domain/Catalog.Domain.csproj" Id="f9a0b5bc-26f8-412d-ac98-c46b4ad8fc17" />
