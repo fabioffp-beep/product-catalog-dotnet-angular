@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Catalog.Infrastructure.Persistance.Configurations
+namespace Catalog.Infrastructure.Persistence.Configurations
 {
     internal class ProductConfiguration : IEntityTypeConfiguration<Product>
     {

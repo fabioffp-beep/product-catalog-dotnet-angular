@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Options;
 
 
-namespace Catalog.Infrastructure.Persistance
+namespace Catalog.Infrastructure.Persistence
 {
     public class CatalogDbContext : DbContext
     {
