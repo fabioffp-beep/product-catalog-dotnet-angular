@@ -1,6 +1,12 @@
+using Catalog.Infrastructure;
+using Catalog.Infrastructure.Persistance;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+var connectionString = builder.Configuration.GetConnectionString("Catalog") ?? throw new InvalidOperationException("Connection string 'Catalog' has not been configured");
+builder.Services.AddDbContext<CatalogDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
