@@ -14,7 +14,7 @@
 
         public int Stock { get; private set; }
 
-        public byte[] RowVersion { get; private set; } = null!;
+        public Guid Version { get; private set; }
 
         public DateTimeOffset CreatedAt { get; private set; }
 
@@ -33,6 +33,7 @@
             Price = price;
             Stock = stock;
             CreatedAt = createdAt;
+            Version = Guid.NewGuid();
             if (!string.IsNullOrWhiteSpace(description)) Description = description.Trim();
 
         }
@@ -45,6 +46,7 @@
             Name = name.Trim();
             Price = price;
             Description = description?.Trim();
+            Version = Guid.NewGuid();
             UpdatedAt = updatedAt;
         }
 
