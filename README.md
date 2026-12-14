@@ -52,16 +52,21 @@ Clean Architeture, dependencies point inward
 - **Linux containers:** same mode as the SQL Server image, runs on any machine.
 - **Transitive project references:** each project references only the layers whose types it uses.
 - **Centralised build settings:** Directory.Build.props sets target framework, nullable reference types and warning-as-error for every project, so they can't differ apart.
-
-
-
-
+- **2 Identifiers:** Id is the technical key; InternalReference (SKU) is the unique business key.
+- **6-digit ID:** Used a database sequence instead of an Identity column so i can better apply the 6 digit limit in the ID, the trade-off being that there will be a limit numebr of them, 900000 (999999 - 100000 +1). When the limit is reached, a 503 error with a ProblemDetails body would be returned by the API.
+- **Insuficient Stock:** The API will return a 409 error (Conflict with the current state of the resource, in this case, the product stock)
+- **Stock Update:** Used atomic conditional update so concurrent requests can't overdraw. Also means why there are no stock related rules/methods in the Domain, they're in the Application layer and the DB.
+- **Product Update:** Used rowversion field to detect edits of descriptive data. The trade-off being that a stock change also increments rowversion, so in some cases, PUT can return 409.
+- **Product Update/PUT excludes stock:** Only way to alter the stock is trough the dedicaded endpoints.
+- **Update/PUT is a full replacement:** A blank (empty or white-spaced) description, erases the previous one.
+- **Encapsulated Entity:** Private setters and validating constructor, Update only exists because PUT goes through the entity
+- **
 
 
 
 ## Running Locally
 (TODO)
-### 1. Backend (ASP.NET core api)
+### 1. Backend (ASP.NET core API)
 
 
 ### 2. Frontend (Angular)
