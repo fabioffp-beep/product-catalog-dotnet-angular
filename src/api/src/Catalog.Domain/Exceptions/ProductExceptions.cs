@@ -10,21 +10,21 @@
     {
         public NotFoundException(string entityName, object id)
             : base($"{entityName} {id} was not found.")
-        {}
+        { }
     }
 
     public class DuplicateReferenceException : DomainException
     {
         public DuplicateReferenceException(string reference)
             : base($"A product with reference '{reference}' already exists.")
-        {}
+        { }
     }
 
     public class InsufficientStockException : DomainException
     {
         public InsufficientStockException(int productId, int requested)
             : base($"Insufficient stock for product {productId}: {requested} units requested.")
-        {}
+        { }
     }
 
     public class ConcurrencyConflictException : DomainException
@@ -34,8 +34,10 @@
     }
 
     public class DomainValidationException : DomainException
-    {        
+    {
+        public string Field { get; }
+
         public DomainValidationException(string field, string message) : base(message)
-        {}
+        { Field = field; }
     }
 }
