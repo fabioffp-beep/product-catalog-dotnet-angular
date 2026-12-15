@@ -63,6 +63,12 @@ Clean Architeture, dependencies point inward
 - **DateTimeOffset in UTC + TimeProvider:** Timestamps are user and location neutral, injecable and testable.
 - **Startup migrations:** For this development usecase, the API applies pending migrations on startup. In production, migrations should/would be applied as a seperate pipeline step
 - **Connenction String:** appsettings.Development.json (local only) holds the credentials for the database, matching the one in .env.example to minimize initial setup. appsettings.json has no connection string, so any other environments must supply the connectiong string.
+- **Seed Data:** Hand written products so tests and examples are repeatable. Seeds only if table is empty.
+- **DTOs as records:** Immutablerequest/response objects, entity neutral. 
+- **Duplicate Reference Check:** For Create/update, this check (ExistsByReferenceAsync) is ran and outputs a 409 in case it does finds an existing reference matching the input.
+- **List Endpoint:** Returns one page plus the total count, so it never loads every row, making lazy loading on the front-end a bit lighter.
+- **Domain Exceptions:** business errors derive from DomainException, are mapped to HTTP status codes, returning ProblemDetails and logging them as warnings. Unexpected errors return generic 500 and are logged as errors without exposing details in the response. 
+- **Optimistic concurrency (PUIT):** the client send back the Version it read, the repository uses it as the original value so the "UPDATE (...) WHERE Version = @expected" makes the db do the check, mismatch is a 409.
 
 
 ## Running Locally
