@@ -1,4 +1,5 @@
-﻿using Catalog.Application.Interfaces;
+﻿using Catalog.Application.Services;
+using Catalog.Application.Interfaces;
 using Catalog.Domain.Products;
 using Catalog.Infrastructure.Persistence;
 using Catalog.Infrastructure.Persistence.Repositories;
@@ -18,7 +19,13 @@ namespace Catalog.Infrastructure
             services.AddScoped<IProductRepository, ProductRepository>();
 
             return services;
+        }
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            services.AddScoped<IProductService, ProductService>();
+            services.AddSingleton(TimeProvider.System);
 
+            return services;
         }
 
         public static async Task InitialiseDatabaseAsync(this IServiceProvider services)

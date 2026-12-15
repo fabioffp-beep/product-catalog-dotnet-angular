@@ -69,7 +69,7 @@ Clean Architeture, dependencies point inward
 - **List Endpoint:** Returns one page plus the total count, so it never loads every row, making lazy loading on the front-end a bit lighter.
 - **Domain Exceptions:** business errors derive from DomainException, are mapped to HTTP status codes, returning ProblemDetails and logging them as warnings. Unexpected errors return generic 500 and are logged as errors without exposing details in the response. 
 - **Optimistic concurrency (PUIT):** the client send back the Version it read, the repository uses it as the original value so the "UPDATE (...) WHERE Version = @expected" makes the db do the check, mismatch is a 409.
-
+- **List paging inputs:** To normalize paging inputs, decided to clamp them due to being more user friendly. If a user somehow forces the page to be above what's available, an empty list is returned.
 
 ## Running Locally
 
@@ -133,7 +133,8 @@ TODO
 - Price is required and > 0
 - Stock defaults to 0 and is >= 0
 - ID sequence exhaustion returns 503 with ProblemDetails; the 900,000-ID pool is a known limit, and production would monitor usage.
--  
+- SearchByName and GetByStockLevel have no pagiantion and they're capped at 100 results.
+
 ## Future Improvements
 TODO
 

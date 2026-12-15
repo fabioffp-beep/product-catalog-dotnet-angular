@@ -68,7 +68,7 @@ namespace Catalog.Infrastructure.Persistence.Repositories
 
         public async Task<IReadOnlyList<Product>> GetByStockLevelAsync(int minStockLevel, int maxStockLevel, CancellationToken ct)
         {
-            return await _db.Products.AsNoTracking().Where(p => p.Stock <= maxStockLevel && p.Stock >= minStockLevel).OrderBy(p => p.Id).ToListAsync(ct);
+            return await _db.Products.AsNoTracking().Where(p => p.Stock <= maxStockLevel && p.Stock >= minStockLevel).OrderBy(p => p.Id).Take(100).ToListAsync(ct);
         }
 
         public async Task<(IReadOnlyList<Product> Items, int TotalCount)> GetListAsync(int page, int pageSize, string? sortBy, bool descending, CancellationToken ct)
@@ -100,7 +100,7 @@ namespace Catalog.Infrastructure.Persistence.Repositories
 
         public async Task<IReadOnlyList<Product>> SearchByNameAsync(string searchName, CancellationToken ct)
         {
-            return await _db.Products.AsNoTracking().Where(p => p.Name.Contains(searchName)).OrderBy(p => p.Id).ToListAsync(ct);
+            return await _db.Products.AsNoTracking().Where(p => p.Name.Contains(searchName)).OrderBy(p => p.Id).Take(100).ToListAsync(ct);
         }
 
         public async Task UpdateAsync(Product product, Guid expectedVersion, CancellationToken ct)
