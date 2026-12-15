@@ -1,5 +1,7 @@
-﻿using Catalog.Domain.Products;
+﻿using Catalog.Application.Interfaces;
+using Catalog.Domain.Products;
 using Catalog.Infrastructure.Persistence;
+using Catalog.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -13,6 +15,7 @@ namespace Catalog.Infrastructure
         {
 
             services.AddDbContext<CatalogDbContext>(options => options.UseSqlServer(connectionString));
+            services.AddScoped<IProductRepository, ProductRepository>();
 
             return services;
 
