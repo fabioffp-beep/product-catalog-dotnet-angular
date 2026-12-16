@@ -91,9 +91,12 @@ namespace Catalog.Infrastructure.Persistence.Repositories
 
             query = orderedQuery.ThenBy(p => p.Id);
 
+
             var total = await query.CountAsync(ct);
 
-            var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+            var skip = (int)Math.Min((long)(page - 1) * pageSize, int.MaxValue);
+
+            var items = await query.Skip(skip).Take(pageSize).ToListAsync(ct);
 
             return (items, total);
         }

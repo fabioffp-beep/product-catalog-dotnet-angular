@@ -4,9 +4,6 @@ using Catalog.Application.Mapping;
 using Catalog.Application.Models;
 using Catalog.Domain.Exceptions;
 using Catalog.Domain.Products;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Catalog.Application.Services
 {
