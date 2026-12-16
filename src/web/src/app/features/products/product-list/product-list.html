@@ -1,0 +1,32 @@
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (products().length == 0) {
+  <p>No Products to show, try adding some!</p>
+} @else {
+  <a routerLink="/products/new" role="button">New product</a>
+  <table>
+    <thead>
+      <th>Reference</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th></th>
+    </thead>
+    @for (p of products(); track p.id) {
+      <tr>
+        <td>{{ p.internalReference }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price | currency }}</td>
+        <td>{{ p.stock }}</td>
+        <td><a [routerLink]="['/products', p.id, 'edit']">Edit</a></td>
+      </tr>
+    }
+  </table>
+
+  <div class="pager">
+    <button (click)="goTo(page() - 1)" [disabled]="page() === 1">Previous</button>
+    <span>Page {{ page() }} of {{ totalPages() }}</span>
+    <button (click)="goTo(page() + 1)" [disabled]="page() >= totalPages()">Next</button>
+  </div>
+}

@@ -1,0 +1,5 @@
+textarea {
+  field-sizing: content;   /* grows with the text */
+  min-height: 6rem;        /* starting height */
+  max-height: 20rem;       /* stops it growing forever; it scrolls past this */
+}

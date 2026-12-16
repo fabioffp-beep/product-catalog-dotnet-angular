@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+@import '@picocss/pico/css/pico.min.css';
+
+
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  max-width: 24rem;
+  z-index: 1000;
+  background: var(--pico-del-color, #c62828);
+  color: white;
+}
