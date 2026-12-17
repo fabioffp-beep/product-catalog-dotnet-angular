@@ -33,14 +33,17 @@ export class ProductForm implements OnInit {
     if (paramId) {
       this.id = Number(paramId);
 
-      this.productsService.getById(this.id).subscribe((product) => {
-        this.product = product;
-        this.form.patchValue({
-          internalReference: product.internalReference,
-          name: product.name,
-          price: product.price,
-          description: product.description ?? '',
-        });
+      this.productsService.getById(this.id).subscribe({
+        next: (product) => {
+          this.product = product;
+          this.form.patchValue({
+            internalReference: product.internalReference,
+            name: product.name,
+            price: product.price,
+            description: product.description ?? '',
+          });
+        },
+        error: () => this.router.navigate(['/']),
       });
     }
   }

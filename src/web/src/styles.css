@@ -2,15 +2,8 @@
 @import '@picocss/pico/css/pico.min.css';
 
 
-.toast {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  max-width: 24rem;
-  z-index: 1000;
-  background: var(--pico-del-color, #c62828);
-  color: white;
-}
+
+
 button,
 [type='submit'],
 [type='button'] {

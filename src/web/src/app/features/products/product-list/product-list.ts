@@ -110,14 +110,24 @@ export class ProductList implements OnInit {
   }
 
   deleteProduct(product: Product) {
-    if (!confirm('Delete "${product.name}"? This cannot be undone.')) {
+    if (!confirm(`Delete "${product.name}"? This cannot be undone.`)) {
       return;
     }
+    
     this.productService.delete(product.id).subscribe(() => {
-      this.products.update((list) => list.filter((p) => p.id !== product.id));
-      this.totalCount.update((count)=> count-1);
-    });
+      // search/filter results aren't paged, so removing the row locally is enough
+      if (this.searching()) {
+        this.products.update((list) => list.filter((p) => p.id !== product.id));
+        return;
+      }
+
+      // deleted the only row on a later page: step back one page
+      if (this.products().length === 1 && this.page() > 1) {
+        this.page.set(this.page() - 1);
+      }
+
       this.load();
+    });
   }
 
   sort(column: string) {

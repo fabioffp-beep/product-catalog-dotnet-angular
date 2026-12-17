@@ -1,1 +1,11 @@
-
+.toast {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  z-index: 1000;
+  background: var(--pico-del-color, #c62828);
+  color: white;
+}
