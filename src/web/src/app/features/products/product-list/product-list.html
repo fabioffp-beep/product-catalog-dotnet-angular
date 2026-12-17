@@ -18,9 +18,9 @@
   <table>
     <thead>
       <th>Reference</th>
-      <th>Name</th>
-      <th>Price</th>
-      <th>Stock</th>
+      <th class="sortable" (click)="sort('name')">Name {{ arrow('name') }}</th>
+      <th class="sortable" (click)="sort('price')">Price {{ arrow('price') }}</th>
+      <th class="sortable" (click)="sort('stock')">Stock {{ arrow('stock') }}</th>
       <th></th>
     </thead>
     @if (products().length > 0) {
@@ -41,11 +41,15 @@
             {{ p.stock }}
             <button class="secondary" type="button" (click)="increaseStock(p)">+</button>
           </td>
-          <td><button class="contrast" [routerLink]="['/products', p.id, 'edit']">Edit</button></td>
+          <td>
+            <button class="contrast outline" [routerLink]="['/products', p.id, 'edit']">Edit</button>
+            <button type="button" class="contrast outline" (click)="deleteProduct(p)">
+              Delete
+            </button>
+          </td>
         </tr>
       }
-    } @else {
-    }
+    } @else {}
   </table>
 
   @if (!searching()) {

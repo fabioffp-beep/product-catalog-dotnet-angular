@@ -30,6 +30,8 @@ export class ProductList implements OnInit {
   minStock = new FormControl<number | null>(null);
   maxStock = new FormControl<number | null>(null);
 
+  sortBy = signal<string | undefined>(undefined);
+  descending = signal(false);
 
   constructor() {
     //product search
@@ -60,14 +62,17 @@ export class ProductList implements OnInit {
 
   load() {
     this.loading.set(true);
-    this.productService.getList(this.page(), this.pageSize).subscribe({
-      next: (res) => {
-        this.products.set(res.items);
-        this.totalCount.set(res.totalCount);
-        this.loading.set(false);
-      },
-      error: () => this.loading.set(false),
-    });
+
+    this.productService
+      .getList(this.page(), this.pageSize, this.sortBy(), this.descending())
+      .subscribe({
+        next: (res) => {
+          this.products.set(res.items);
+          this.totalCount.set(res.totalCount);
+          this.loading.set(false);
+        },
+        error: () => this.loading.set(false),
+      });
   }
 
   increaseStock(product: Product) {
@@ -86,7 +91,6 @@ export class ProductList implements OnInit {
     this.products.update((list) => list.map((p) => (p.id === updated.id ? updated : p)));
   }
 
-
   applyStockFilter() {
     const min = this.minStock.value ?? 0;
     const max = this.maxStock.value ?? 2147483647; // int.MaxValue
@@ -97,7 +101,6 @@ export class ProductList implements OnInit {
       this.products.set(results);
     });
   }
-
   clearStockFilter() {
     this.minStock.setValue(null);
     this.maxStock.setValue(null);
@@ -105,7 +108,32 @@ export class ProductList implements OnInit {
     this.page.set(1);
     this.load();
   }
-  
+
+  deleteProduct(product: Product) {
+    if (!confirm('Delete "${product.name}"? This cannot be undone.')) {
+      return;
+    }
+    this.productService.delete(product.id).subscribe(() => {
+      this.products.update((list) => list.filter((p) => p.id !== product.id));
+      this.totalCount.update((count)=> count-1);
+    });
+      this.load();
+  }
+
+  sort(column: string) {
+    if (this.sortBy() === column) {
+      this.descending.set(!this.descending()); // same column: flip direction
+    } else {
+      this.sortBy.set(column); // new column: start ascending
+      this.descending.set(false);
+    }
+    this.page.set(1);
+    this.load();
+  }
+  arrow(column: string) {
+    if (this.sortBy() !== column) return '';
+    return this.descending() ? '▼' : '▲';
+  }
 
   goTo(page: number) {
     this.page.set(page);
