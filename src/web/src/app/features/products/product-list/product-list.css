@@ -1,17 +1,40 @@
 .toolbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap:20rem;
-  margin: 50px;
+  align-items: flex-start;
+  gap: 20rem;
+  margin: 20px;
 }
-.toolbar button{
+
+.toolbar a[role='button'] {
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-.toolbar input {
+.filters {
   flex: 1;
 }
 
-.pager button{margin: 20px;}
+.filters input[type='search'] {
+  margin-bottom: 1.5rem;
+  border-radius: 0;
+}
+
+.stock-filter {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.stock-filter input {
+  width: 10rem;
+}
+
+.stock-filter button {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.pager button {
+  margin: 20px;
+}

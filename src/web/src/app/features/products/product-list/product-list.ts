@@ -17,15 +17,22 @@ export class ProductList implements OnInit {
   private readonly productService = inject(ProductsService);
 
   products = signal<Product[]>([]);
+
   page = signal(1);
   pageSize = 10;
   totalCount = signal(0);
   loading = signal(false);
   totalPages = computed(() => Math.max(1, Math.ceil(this.totalCount() / this.pageSize)));
+
   searchControl = new FormControl('', { nonNullable: true });
   searching = signal(false);
 
+  minStock = new FormControl<number | null>(null);
+  maxStock = new FormControl<number | null>(null);
+
+
   constructor() {
+    //product search
     this.searchControl.valueChanges
       .pipe(
         debounceTime(300),
@@ -78,6 +85,27 @@ export class ProductList implements OnInit {
   private replaceProduct(updated: Product) {
     this.products.update((list) => list.map((p) => (p.id === updated.id ? updated : p)));
   }
+
+
+  applyStockFilter() {
+    const min = this.minStock.value ?? 0;
+    const max = this.maxStock.value ?? 2147483647; // int.MaxValue
+
+    this.searchControl.setValue('', { emitEvent: false }); // don't trigger the search stream
+    this.productService.byStockLevel(min, max).subscribe((results) => {
+      this.searching.set(true);
+      this.products.set(results);
+    });
+  }
+
+  clearStockFilter() {
+    this.minStock.setValue(null);
+    this.maxStock.setValue(null);
+    this.searching.set(false);
+    this.page.set(1);
+    this.load();
+  }
+  
 
   goTo(page: number) {
     this.page.set(page);
