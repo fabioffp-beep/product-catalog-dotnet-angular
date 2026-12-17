@@ -11,3 +11,8 @@
   background: var(--pico-del-color, #c62828);
   color: white;
 }
+button,
+[type='submit'],
+[type='button'] {
+  margin-bottom: 0;
+}

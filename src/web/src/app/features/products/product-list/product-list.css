@@ -1,5 +1,17 @@
-textarea {
-  field-sizing: content;   /* grows with the text */
-  min-height: 6rem;        /* starting height */
-  max-height: 20rem;       /* stops it growing forever; it scrolls past this */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:20rem;
+  margin: 50px;
 }
+.toolbar button{
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.toolbar input {
+  flex: 1;
+}
+
+.pager button{margin: 20px;}
